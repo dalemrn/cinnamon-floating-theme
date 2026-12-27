@@ -1,0 +1,87 @@
+/* Floating Mint-Y-Dark-Blue — Cinnamon theme
+ * Built on Mint-Y-Dark-Blue. Pair with the floating-panels@dale extension
+ * for the panel geometry, auto-hide reveal strip and hide timing. */
+
+@import url("/usr/share/themes/Mint-Y-Dark-Blue/cinnamon/cinnamon.css");
+
+/* Preserve the screen-shield clock tweak from the local Mint-Y-Dark-Blue. */
+.screen-shield .clock-widget .clock-time-label,
+.screen-shield .clock-widget .clock-date-label {
+    color: #575757;
+}
+
+/* ======================================================================
+ * Floating rounded panels
+ * The translucent background colour is applied inline by the extension,
+ * derived from the active theme's panel background.
+ * ====================================================================== */
+
+#panel.floating-panel {
+    border-radius: 18px;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.38);
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    transition-duration: 160ms;
+}
+
+#panel.floating-panel.panel-left,
+#panel.floating-panel.panel-right {
+    padding-left: 0px;
+    padding-right: 0px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* Keep the cornerbar applet flush with the rounded panel surface instead of
+ * drawing the theme's square strip. */
+#panel.floating-panel .applet-cornerbar {
+    background-color: transparent;
+    border: none;
+    border-radius: 9px;
+}
+
+#panel.floating-panel .applet-cornerbar-box:hover > .applet-cornerbar {
+    background-color: rgba(128, 128, 128, 0.28);
+}
+
+#panel.floating-panel:highlight {
+    border-image: none;
+}
+
+/* Round the hover / active highlight boxes around panel icons and window
+ * list buttons instead of leaving the theme's square corners. */
+.floating-panel .applet-box,
+.floating-panel .panel-button,
+.floating-panel .panel-status-button,
+.floating-panel .grouped-window-list-item-box,
+.floating-panel .window-list-item-box {
+    border-radius: 10px;
+}
+
+/* ======================================================================
+ * Start menu
+ * The Cinnamon popup positioner assumes a flush bottom panel. Lift the
+ * start menu clear of the floating panel so the two do not touch, and match
+ * the panels' rounded, semi-transparent surface.
+ * ====================================================================== */
+
+.menu.appmenu-background.menu-bottom {
+    margin-bottom: 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    background-color: rgba(34, 34, 38, 0.68);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.38);
+}
+
+/* The base theme's sidebar covers the menu's left corners with an opaque
+ * square background; make it translucent and follow the menu's rounded
+ * left edge. */
+.menu.appmenu-background .appmenu-sidebar {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 17px 0px 0px 17px;
+    border-right-width: 1px;
+    border-color: rgba(128, 128, 128, 0.18);
+}
