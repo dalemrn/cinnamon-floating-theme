@@ -1,0 +1,45 @@
+/* Floating Mint-Y-Dark-Blue — GTK3 theme
+ * Inherits the system Mint-Y-Dark-Blue theme, then adds the Nemo
+ * file-manager window surface (rounded corners, translucent body/titlebar). */
+
+@import url("file:///usr/share/themes/Mint-Y-Dark-Blue/gtk-3.0/gtk.css");
+
+/* Nemo file-manager windows. */
+window.nemo-window decoration {
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(128, 128, 128, 0.28);
+}
+
+window.nemo-window {
+    background-color: rgba(34, 34, 38, 0.90);
+    border-radius: 18px;
+}
+
+window.nemo-window headerbar,
+window.nemo-window .titlebar {
+    background-color: rgba(34, 34, 38, 0.93);
+}
+
+window.nemo-window statusbar,
+window.nemo-window .view,
+window.nemo-window iconview,
+window.nemo-window .nemo-window-pane,
+window.nemo-window .nemo-inactive-pane .view,
+window.nemo-window .nemo-inactive-pane iconview {
+    background-color: transparent;
+}
+
+window.nemo-window .sidebar,
+window.nemo-window .sidebar .view,
+window.nemo-window .sidebar iconview,
+window.nemo-window .sidebar row {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Keep toolbar buttons (especially the bottom sidebar / preview toggles)
+ * clear of the window's rounded corners. */
+window.nemo-window .toolbar {
+    background-color: transparent;
+    padding-left: 14px;
+    padding-right: 14px;
+}
