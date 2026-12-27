@@ -51,6 +51,15 @@ bash uninstall.sh
 
 Restores the Cinnamon and GTK theme to `Mint-Y-Dark-Blue`, removes the installed theme and extension, and re-enables `transparent-panels@germanfr` if it is installed.
 
+## Wallpapers
+
+Two 5120x2880 (16:9) space wallpapers live in `wallpapers/`:
+
+- `floating-day-4k.webp` — muted purple/blue glossy abstract 3D forms over a soft starry nebula
+- `floating-night-4k.webp` — deep-space night version with glowing capsule forms and stars
+
+They pair with the **Auto Dark Light** applet: light-mode background uses the day wallpaper and dark-mode background uses the night wallpaper. `install.sh` copies them to `~/Pictures/` and updates those two Auto Dark Light background entries automatically when the applet is present.
+
 ## How it works
 
 - `theme/Floating-Mint-Y-Dark-Blue/cinnamon/cinnamon.css` imports the system Mint-Y-Dark-Blue Cinnamon stylesheet and appends the panel, hover-highlight and start-menu styling.

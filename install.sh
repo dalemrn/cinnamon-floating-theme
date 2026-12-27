@@ -28,6 +28,13 @@ echo "Installing companion extension $EXT_UUID..."
 rm -rf "$EXT_DEST"
 cp -a "$EXT_SRC" "$EXT_DEST"
 
+# Install the companion wallpapers into ~/Pictures for the Auto Dark Light applet.
+if [ -d "$SCRIPT_DIR/wallpapers" ]; then
+    mkdir -p "$HOME/Pictures"
+    cp -f "$SCRIPT_DIR/wallpapers/floating-day-4k.webp" "$HOME/Pictures/floating-day-4k.webp"
+    cp -f "$SCRIPT_DIR/wallpapers/floating-night-4k.webp" "$HOME/Pictures/floating-night-4k.webp"
+fi
+
 # Remove the old per-user Nemo CSS override: the theme now provides it.
 if [ -f "$HOME/.config/gtk-3.0/gtk.css" ] && grep -q 'nemo-transparent.css' "$HOME/.config/gtk-3.0/gtk.css"; then
     python3 - "$HOME/.config/gtk-3.0/gtk.css" <<'PY'
@@ -92,6 +99,18 @@ if auto_dark.exists():
             if isinstance(entry, dict) and entry.get("value") in (base_theme, theme_name):
                 if entry.get("value") != theme_name:
                     entry["value"] = theme_name
+                    changed = True
+        day_bg = Path.home() / "Pictures/floating-day-4k.webp"
+        night_bg = Path.home() / "Pictures/floating-night-4k.webp"
+        for key, bg in (
+            ("light-mode_background_filechooser_file", day_bg),
+            ("dark-mode_background_filechooser_file", night_bg),
+        ):
+            entry = data.get(key)
+            if isinstance(entry, dict) and bg.exists():
+                uri = bg.as_uri()
+                if entry.get("value") != uri:
+                    entry["value"] = uri
                     changed = True
         if changed:
             auto_dark.write_text(json.dumps(data, indent=4, ensure_ascii=False) + "\n")
