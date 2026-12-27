@@ -39,6 +39,7 @@ The script:
 3. Selects the new Cinnamon and GTK themes.
 4. Enables `floating-panels@dale` and disables the old `transparent-panels@germanfr` extension if present.
 5. Removes the older per-user Nemo override (`~/.config/gtk-3.0/nemo-transparent.css`) since the theme now supplies it.
+6. If the **Auto Dark Light** applet is installed, updates its scheduled light/dark theme entries from `Mint-Y-Dark-Blue` to `Floating-Mint-Y-Dark-Blue`, so automatic theme switches or screen-lock/unlock cycles do not revert the theme.
 
 If the desktop does not refresh immediately, reload Cinnamon with `Ctrl+Alt+Esc`, type `r`, then press `Enter`.
 

@@ -41,12 +41,14 @@ fi
 rm -f "$HOME/.config/gtk-3.0/nemo-transparent.css"
 
 echo "Selecting theme and enabling the companion extension..."
-python3 - "$EXT_UUID" "$OLD_EXT_UUID" "$THEME_NAME" <<'PY'
+python3 - "$EXT_UUID" "$OLD_EXT_UUID" "$THEME_NAME" "$BASE_THEME" <<'PY'
 import ast
+import json
 import subprocess
 import sys
+from pathlib import Path
 
-ext_uuid, old_uuid, theme_name = sys.argv[1:4]
+ext_uuid, old_uuid, theme_name, base_theme = sys.argv[1:5]
 
 raw = subprocess.check_output(
     ["gsettings", "get", "org.cinnamon", "enabled-extensions"], text=True
@@ -72,6 +74,29 @@ set_enabled(enabled + [ext_uuid])
 
 subprocess.check_call(["gsettings", "set", "org.cinnamon.theme", "name", theme_name])
 subprocess.check_call(["gsettings", "set", "org.cinnamon.desktop.interface", "gtk-theme", theme_name])
+
+# If the auto-dark-light applet is installed, make sure its scheduled
+# light/dark theme switches keep selecting this theme instead of the base one.
+auto_dark = Path.home() / ".config/cinnamon/spices/auto-dark-light@gihaume/auto-dark-light@gihaume.json"
+if auto_dark.exists():
+    try:
+        data = json.loads(auto_dark.read_text())
+        changed = False
+        for key in (
+            "light-mode_themes_entry_applications",
+            "light-mode_themes_entry_desktop",
+            "dark-mode_themes_entry_applications",
+            "dark-mode_themes_entry_desktop",
+        ):
+            entry = data.get(key)
+            if isinstance(entry, dict) and entry.get("value") in (base_theme, theme_name):
+                if entry.get("value") != theme_name:
+                    entry["value"] = theme_name
+                    changed = True
+        if changed:
+            auto_dark.write_text(json.dumps(data, indent=4, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
 
 # Force a Cinnamon theme reload even if the theme was already selected.
 try:
