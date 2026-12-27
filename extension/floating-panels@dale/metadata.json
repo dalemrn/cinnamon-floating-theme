@@ -1,0 +1,11 @@
+{
+    "uuid": "floating-panels@dale",
+    "name": "Floating Rounded Panels",
+    "description": "Companion geometry extension for the Floating Mint-Y-Dark-Blue theme: floats panels, syncs auto-hide and provides a thin bottom reveal strip.",
+    "version": "1.1.0",
+    "url": "https://github.com/dalemrn/cinnamon-floating-theme",
+    "author": "dale",
+    "cinnamon-version": [
+        "6.8"
+    ]
+}
