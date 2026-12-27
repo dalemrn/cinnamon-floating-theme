@@ -89,13 +89,32 @@ function _refreshThemeColors() {
         float.color = _readBaseColor(panel);
         panel.add_style_class_name("floating-panel");
         _applyBackground(panel);
-        panel._moveResizePanel();
+        try {
+            panel._moveResizePanel();
+        } catch (e) {
+            global.logError(e);
+        }
     }
 }
 
 function _isHorizontal(panel) {
     return panel.panelPosition == Panel.PanelLoc.top ||
            panel.panelPosition == Panel.PanelLoc.bottom;
+}
+
+function _panelThickness(panel) {
+    try {
+        if (typeof panel._getScaledPanelHeight === "function")
+            return panel._getScaledPanelHeight();
+    } catch (e) {}
+    try {
+        if (typeof panel._getProperty === "function") {
+            let h = Number(panel._getProperty("panels-height", "i"));
+            if (isFinite(h) && h > 0)
+                return h * (global.ui_scale || 1);
+        }
+    } catch (e) {}
+    return Math.max(20, Math.round(40 * (global.ui_scale || 1)));
 }
 
 function _shownY(panel, monitor, height) {
@@ -122,7 +141,7 @@ function _applyGeometry(panel) {
     let loc = Panel.PanelLoc;
     let horizontal = _isHorizontal(panel);
 
-    let thickness = panel._getScaledPanelHeight();
+    let thickness = _panelThickness(panel);
     let width, height, x, y;
 
     if (horizontal) {
@@ -156,8 +175,13 @@ function _applyGeometry(panel) {
         panel.margin_right = 0;
     }
 
-    panel.set_size(width, height);
-    panel.set_position(Math.round(x), Math.round(y));
+    try {
+        panel.set_size(width, height);
+        panel.set_position(Math.round(x), Math.round(y));
+    } catch (e) {
+        global.logError(e);
+        return;
+    }
 
     try {
         panel._setClipRegion(panel._hidden);
@@ -331,7 +355,23 @@ function _showPanel(panel) {
 
 function _patchPanel(panel) {
     if (panel._floatingPatched)
-        return;
+        return false;
+
+    // Fail safe: if Cinnamon changes its panel internals, leave the panel
+    // untouched instead of half-patching it.
+    let required = [
+        "_moveResizePanel", "_showPanel", "_hidePanel", "_mouseOnPanel",
+        "_getProperty", "_setClipRegion", "_updatePanelVisibility",
+    ];
+    for (let name of required) {
+        if (typeof panel[name] !== "function") {
+            global.logWarning(
+                "[floating-panels@dale] Unsupported Cinnamon panel API (missing " +
+                name + "); this panel was left unchanged."
+            );
+            return false;
+        }
+    }
 
     // Read the theme's panel colour before our translucent class applies.
     let color = _readBaseColor(panel);
@@ -354,21 +394,43 @@ function _patchPanel(panel) {
     _applyBackground(panel);
 
     panel._moveResizePanel = () => {
-        let result = orig.moveResize.call(panel);
-        _applyGeometry(panel);
+        let result;
+        try {
+            result = orig.moveResize.call(panel);
+        } catch (e) {
+            global.logError(e);
+        }
+        try {
+            _applyGeometry(panel);
+        } catch (e) {
+            global.logError(e);
+        }
         return result;
     };
 
     panel._showPanel = () => {
-        _showPanel(panel);
+        try {
+            _showPanel(panel);
+        } catch (e) {
+            global.logError(e);
+        }
     };
 
     panel._hidePanel = () => {
-        _hidePanel(panel);
+        try {
+            _hidePanel(panel);
+        } catch (e) {
+            global.logError(e);
+        }
     };
 
     panel._getProperty = (key, type) => {
-        let value = orig.getProperty.call(panel, key, type);
+        let value;
+        try {
+            value = orig.getProperty.call(panel, key, type);
+        } catch (e) {
+            value = type === "i" ? 0 : (type === "b" ? false : "");
+        }
         if (key === "panels-hide-delay") {
             let ms = Number(value);
             if (!isFinite(ms) || ms < HIDE_DELAY)
@@ -378,17 +440,30 @@ function _patchPanel(panel) {
     };
 
     panel._mouseOnPanel = () => {
-        if (orig.mouseOnPanel.call(panel))
-            return true;
-        let [px, py] = global.get_pointer();
-        return _pointInRevealZone(panel, px, py);
+        try {
+            if (orig.mouseOnPanel.call(panel))
+                return true;
+        } catch (e) {}
+        try {
+            let [px, py] = global.get_pointer();
+            return _pointInRevealZone(panel, px, py);
+        } catch (e) {
+            return false;
+        }
     };
 
     if (!_state.panels.includes(panel))
         _state.panels.push(panel);
 
     // Recalculate now that the style class is active.
-    panel._moveResizePanel();
+    try {
+        panel._moveResizePanel();
+    } catch (e) {
+        global.logError(e);
+        _unpatchPanel(panel);
+        return false;
+    }
+    return true;
 }
 
 function _unpatchPanel(panel) {
@@ -420,8 +495,13 @@ function _unpatchPanel(panel) {
 function _refreshPanels() {
     let panels = _getPanels();
     for (let panel of panels) {
-        if (!panel._floatingPatched)
-            _patchPanel(panel);
+        if (!panel._floatingPatched) {
+            try {
+                _patchPanel(panel);
+            } catch (e) {
+                global.logError(e);
+            }
+        }
     }
     _state.panels = panels.filter(p => p._floatingPatched);
 }
