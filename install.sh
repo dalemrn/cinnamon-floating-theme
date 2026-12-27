@@ -31,7 +31,6 @@ cp -a "$EXT_SRC" "$EXT_DEST"
 # Install the companion wallpapers into ~/Pictures for the Auto Dark Light applet.
 if [ -d "$SCRIPT_DIR/wallpapers" ]; then
     mkdir -p "$HOME/Pictures"
-    cp -f "$SCRIPT_DIR/wallpapers/floating-day-4k.webp" "$HOME/Pictures/floating-day-4k.webp"
     cp -f "$SCRIPT_DIR/wallpapers/floating-night-4k.webp" "$HOME/Pictures/floating-night-4k.webp"
 fi
 
@@ -100,10 +99,8 @@ if auto_dark.exists():
                 if entry.get("value") != theme_name:
                     entry["value"] = theme_name
                     changed = True
-        day_bg = Path.home() / "Pictures/floating-day-4k.webp"
         night_bg = Path.home() / "Pictures/floating-night-4k.webp"
         for key, bg in (
-            ("light-mode_background_filechooser_file", day_bg),
             ("dark-mode_background_filechooser_file", night_bg),
         ):
             entry = data.get(key)
