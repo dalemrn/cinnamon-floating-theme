@@ -27,7 +27,9 @@ The theme inherits the system `Mint-Y-Dark-Blue` Cinnamon and GTK3 stylesheets, 
 ## Install
 
 ```bash
-./install.sh
+git clone https://github.com/dalemrn/cinnamon-floating-theme.git
+cd cinnamon-floating-theme
+bash install.sh
 ```
 
 The script:
@@ -43,7 +45,7 @@ If the desktop does not refresh immediately, reload Cinnamon with `Ctrl+Alt+Esc`
 ## Uninstall
 
 ```bash
-./uninstall.sh
+bash uninstall.sh
 ```
 
 Restores the Cinnamon and GTK theme to `Mint-Y-Dark-Blue`, removes the installed theme and extension, and re-enables `transparent-panels@germanfr` if it is installed.
