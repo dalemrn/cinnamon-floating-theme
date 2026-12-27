@@ -53,12 +53,12 @@ Restores the Cinnamon and GTK theme to `Mint-Y-Dark-Blue`, removes the installed
 
 ## Wallpapers
 
-Two 5120x2880 (16:9) space wallpapers live in `wallpapers/`:
+Two 5120x2880 (16:9) wallpapers live in `wallpapers/`:
 
-- `floating-day-4k.webp` — muted purple/blue glossy abstract 3D forms over a soft starry nebula
-- `floating-night-4k.webp` — deep-space night version with glowing capsule forms and stars
+- `floating-day-4k.webp` — smooth abstract flowing wave in the darker/lighter blue palette of the Mint Heart wallpaper, with an orange-red-magenta glow transitioning along the central wave fold
+- `floating-night-4k.webp` — the dark purple/pink Linux Mint Heart wallpaper, cropped to 16:9
 
-They pair with the **Auto Dark Light** applet: light-mode background uses the day wallpaper and dark-mode background uses the night wallpaper. `install.sh` copies them to `~/Pictures/` and updates those two Auto Dark Light background entries automatically when the applet is present.
+They pair with the **Auto Dark Light** applet: light mode uses the day wave and dark mode uses the night Heart image. `install.sh` copies them to `~/Pictures/` and updates those two Auto Dark Light background entries automatically when the applet is present.
 
 ## How it works
 
