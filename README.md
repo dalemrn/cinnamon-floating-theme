@@ -14,7 +14,8 @@ A Cinnamon theme + companion extension that turns Linux Mint's Mint-Y-Dark-Blue 
 - **Auto-hide friendly** — panels reveal from a thin 6px strip at the screen edge, stay open while the pointer is on the panel, and hide with a 500ms delay and gentle 320ms animation.
 - **Rounded hover highlights** — applet icons, system-tray buttons, grouped-window-list and classic window-list highlights get 10px rounded corners.
 - **Matching start menu** — floats 18px above the panel with all four corners rounded, a translucent sidebar and the same 68% translucent surface.
-- **Matching Nemo windows** — Nemo file-manager windows get 18px rounded corners, a 90% translucent body, 93% title bar, tinted sidebar, and toolbar padding so the bottom-left/right sidebar and preview buttons stay clear of the corners.
+- **Matching Nemo windows** — Nemo file-manager windows get 18px rounded corners, a uniform 90% translucent body with matching translucent titlebar/menubar/toolbar, a tinted sidebar, and toolbar padding so the bottom-left/right sidebar and preview buttons stay clear of the corners.
+- **Flatpak-friendly** — the GTK3/GTK4 stylesheets import their base via relative paths, so Flatpak apps get the same theme when `~/.themes` is exposed read-only.
 
 ## Requirements
 
@@ -34,12 +35,13 @@ bash install.sh
 
 The script:
 
-1. Copies `Floating-Mint-Y-Dark-Blue` to `~/.themes/`.
+1. Copies `Floating-Mint-Y-Dark-Blue` to `~/.themes/` and symlinks `~/.themes/Mint-Y-Dark-Blue` to the system base theme if needed for the relative imports.
 2. Copies the companion `floating-panels@dale` extension to `~/.local/share/cinnamon/extensions/`.
 3. Selects the new Cinnamon and GTK themes.
 4. Enables `floating-panels@dale` and disables the old `transparent-panels@germanfr` extension if present.
 5. Removes the older per-user Nemo override (`~/.config/gtk-3.0/nemo-transparent.css`) since the theme now supplies it.
-6. If the **Auto Dark Light** applet is installed, updates its scheduled light/dark theme entries from `Mint-Y-Dark-Blue` to `Floating-Mint-Y-Dark-Blue`, so automatic theme switches or screen-lock/unlock cycles do not revert the theme.
+6. Exposes `~/.themes` read-only to Flatpak apps so the custom theme resolves inside their sandboxes.
+7. If the **Auto Dark Light** applet is installed, updates its scheduled light/dark theme entries from `Mint-Y-Dark-Blue` to `Floating-Mint-Y-Dark-Blue`, and points its light/dark backgrounds at the installed day/night wallpapers.
 
 If the desktop does not refresh immediately, reload Cinnamon with `Ctrl+Alt+Esc`, type `r`, then press `Enter`.
 
@@ -53,15 +55,15 @@ Restores the Cinnamon and GTK theme to `Mint-Y-Dark-Blue`, removes the installed
 
 ## Wallpapers
 
-- `floating-night-4k.webp` — the dark purple/pink Linux Mint Heart wallpaper, cropped to 16:9 (used as the Auto Dark Light night background).
-- `floating-gradient-shapes-night-4k.webp` — slightly darker night version of the same design (5120x2880)
-- `floating-gradient-shapes-4k.webp` — original base copy of the daytime version (5120x2880)
-- `floating-gradient-shapes-day-4k.webp` — daytime version: the main teal/blue/purple gradient with nested circles, spirals, curve bands and stars (5120x2880)
+- `floating-gradient-shapes-day-4k.webp` — daytime version (5120x2880): smooth teal/blue/purple gradient with nested circles, spirals, curve bands and stars.
+- `floating-gradient-shapes-night-4k.webp` — darker night version of the same design (5120x2880).
+
+`install.sh` copies both into `~/Pictures/` and wires them into Auto Dark Light for light/dark mode.
 
 ## How it works
 
 - `theme/Floating-Mint-Y-Dark-Blue/cinnamon/cinnamon.css` imports the system Mint-Y-Dark-Blue Cinnamon stylesheet and appends the panel, hover-highlight and start-menu styling.
-- `theme/Floating-Mint-Y-Dark-Blue/gtk-3.0/gtk.css` imports the system Mint-Y-Dark-Blue GTK3 stylesheet and appends the Nemo window styling.
+- `theme/Floating-Mint-Y-Dark-Blue/gtk-3.0/gtk.css` and `gtk-4.0/gtk.css` import the base Mint-Y-Dark-Blue stylesheets via relative paths (so they also resolve inside Flatpak sandboxes) and append the Nemo window styling.
 - `extension/floating-panels@dale/extension.js` handles what CSS cannot: panel geometry, monitor/theme updates, auto-hide show/hide destinations and the edge reveal strip.
 
 ### Tuning
