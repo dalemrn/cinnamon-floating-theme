@@ -20,6 +20,13 @@ fi
 
 mkdir -p "$HOME/.themes" "$HOME/.local/share/cinnamon/extensions"
 
+# The theme imports its base via a relative path so it also resolves inside
+# Flatpak sandboxes when ~/.themes is exposed. Make sure that base is present
+# under ~/.themes as well.
+if [ ! -e "$HOME/.themes/$BASE_THEME" ]; then
+    ln -s "/usr/share/themes/$BASE_THEME" "$HOME/.themes/$BASE_THEME"
+fi
+
 echo "Installing theme $THEME_NAME..."
 rm -rf "$THEME_DEST"
 cp -a "$THEME_SRC" "$THEME_DEST"
@@ -31,7 +38,17 @@ cp -a "$EXT_SRC" "$EXT_DEST"
 # Install the companion wallpapers into ~/Pictures for the Auto Dark Light applet.
 if [ -d "$SCRIPT_DIR/wallpapers" ]; then
     mkdir -p "$HOME/Pictures"
-    cp -f "$SCRIPT_DIR/wallpapers/floating-night-4k.webp" "$HOME/Pictures/floating-night-4k.webp"
+    for wp in floating-gradient-shapes-day-4k.webp floating-gradient-shapes-night-4k.webp; do
+        if [ -f "$SCRIPT_DIR/wallpapers/$wp" ]; then
+            cp -f "$SCRIPT_DIR/wallpapers/$wp" "$HOME/Pictures/$wp"
+        fi
+    done
+fi
+
+# Give Flatpak apps read-only access to the user themes directory so the
+# custom theme resolves inside their sandboxes too.
+if command -v flatpak >/dev/null 2>&1; then
+    flatpak override --user --filesystem=~/.themes:ro >/dev/null 2>&1 || true
 fi
 
 # Remove the old per-user Nemo CSS override: the theme now provides it.
@@ -99,8 +116,10 @@ if auto_dark.exists():
                 if entry.get("value") != theme_name:
                     entry["value"] = theme_name
                     changed = True
-        night_bg = Path.home() / "Pictures/floating-night-4k.webp"
+        day_bg = Path.home() / "Pictures/floating-gradient-shapes-day-4k.webp"
+        night_bg = Path.home() / "Pictures/floating-gradient-shapes-night-4k.webp"
         for key, bg in (
+            ("light-mode_background_filechooser_file", day_bg),
             ("dark-mode_background_filechooser_file", night_bg),
         ):
             entry = data.get(key)
