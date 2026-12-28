@@ -2,7 +2,7 @@
  * Inherits the system Mint-Y-Dark-Blue theme, then adds the Nemo
  * file-manager window surface (rounded corners, translucent body/titlebar). */
 
-@import url("file:///usr/share/themes/Mint-Y-Dark-Blue/gtk-3.0/gtk.css");
+@import url("../../Mint-Y-Dark-Blue/gtk-3.0/gtk.css");
 
 /* Nemo file-manager windows. */
 window.nemo-window decoration {
