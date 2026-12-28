@@ -17,7 +17,7 @@ window.nemo-window {
 
 window.nemo-window headerbar,
 window.nemo-window .titlebar {
-    background-color: rgba(34, 34, 38, 0.93);
+    background-color: rgba(34, 34, 38, 0.80);
 }
 
 window.nemo-window statusbar,
@@ -36,10 +36,20 @@ window.nemo-window .sidebar row {
     background-color: rgba(255, 255, 255, 0.05);
 }
 
-/* Keep toolbar buttons (especially the bottom sidebar / preview toggles)
- * clear of the window's rounded corners. */
-window.nemo-window .toolbar {
+/* Keep the top menubar/toolbar translucent and keep toolbar buttons
+ * (especially the bottom sidebar / preview toggles) clear of the
+ * window's rounded corners. */
+window.nemo-window menubar,
+window.nemo-window .menubar,
+window.nemo-window toolbar,
+window.nemo-window .toolbar,
+window.nemo-window .primary-toolbar,
+window.nemo-window .primary-toolbar toolbar {
     background-color: transparent;
+    background-image: none;
+    border-image: none;
+    border-color: transparent;
+    box-shadow: none;
     padding-left: 14px;
     padding-right: 14px;
 }
