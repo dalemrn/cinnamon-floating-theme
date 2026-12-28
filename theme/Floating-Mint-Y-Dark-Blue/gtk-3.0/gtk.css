@@ -19,9 +19,9 @@ window.nemo-window {
 
 window.nemo-window headerbar,
 window.nemo-window .titlebar {
-    /* Match the toolbar: fully transparent so the window surface (90%)
-     * shows through identically at the top and across the toolbar. */
-    background-color: transparent;
+    /* The toolbar is transparent over the window's 90% surface, so give the
+     * titlebar the same 90% fill directly to match color and translucency. */
+    background-color: rgba(34, 34, 38, 0.90);
     background-image: none;
     border-top-left-radius: 18px;
     border-top-right-radius: 18px;
