@@ -54,8 +54,9 @@ Restores the Cinnamon and GTK theme to `Mint-Y-Dark-Blue`, removes the installed
 ## Wallpapers
 
 - `floating-night-4k.webp` — the dark purple/pink Linux Mint Heart wallpaper, cropped to 16:9 (used as the Auto Dark Light night background).
-- `floating-gradient-shapes-4k.webp` — night/evening version: teal-to-purple gradient with nested circles, tilted spirals, patterned curved line families and subtle stars (5120x2880)
-- `floating-gradient-shapes-day-4k.webp` — daytime companion: same composition and edge colors, with a soft light-orange glow in the center fading into the original blues and purples (5120x2880)
+- `floating-gradient-shapes-night-4k.webp` — slightly darker night version of the same design (5120x2880)
+- `floating-gradient-shapes-4k.webp` — original base copy of the daytime version (5120x2880)
+- `floating-gradient-shapes-day-4k.webp` — daytime version: the main teal/blue/purple gradient with nested circles, spirals, curve bands and stars (5120x2880)
 
 ## How it works
 
