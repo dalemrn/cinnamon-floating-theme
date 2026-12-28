@@ -12,12 +12,18 @@ window.nemo-window decoration {
 
 window.nemo-window {
     background-color: rgba(34, 34, 38, 0.90);
-    border-radius: 18px;
+    /* Only the bottom corners round here; the top corners belong to the
+     * titlebar, with the content area running square underneath it. */
+    border-radius: 0 0 18px 18px;
 }
 
 window.nemo-window headerbar,
 window.nemo-window .titlebar {
     background-color: rgba(34, 34, 38, 0.80);
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
 }
 
 window.nemo-window statusbar,
