@@ -68,6 +68,13 @@
  * the panels' rounded, semi-transparent surface.
  * ====================================================================== */
 
+/* Lift all popup menus attached to bottom panel applets (calendar, weather,
+ * sound, network, etc.) above the floating panel with the same 18px offset
+ * used by the start menu and Ollama Helper popup. */
+.menu.menu-bottom {
+    margin-bottom: 18px;
+}
+
 .menu.appmenu-background.menu-bottom {
     margin-bottom: 18px;
     border-radius: 18px;
