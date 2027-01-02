@@ -73,6 +73,7 @@
  * used by the start menu and Ollama Helper popup. */
 .menu.menu-bottom {
     margin-bottom: 18px;
+    border-radius: 18px;
 }
 
 .menu.appmenu-background.menu-bottom {
